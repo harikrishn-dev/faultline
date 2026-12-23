@@ -159,16 +159,26 @@ def main() -> int:
             }
         )
 
+    case_files: list[str] = []
+    for idx, case_obj in enumerate(demo_cases):
+        fname = f"demo_case_{idx}.json"
+        (out_path.parent / fname).write_text(
+            json.dumps(case_obj, separators=(",", ":")), encoding="utf-8"
+        )
+        case_files.append(fname)
+    (out_path.parent / "eval_summary.json").write_text(
+        json.dumps(eval_summary, separators=(",", ":")), encoding="utf-8"
+    )
     bundle = {
         "mode": "precomputed_replay",
         "banner": "Replay of precomputed results",
         "source_commit": _git_commit(),
         "generated_at_utc": datetime.now(UTC).isoformat(),
         "selection_seed": 2026,
-        "cases": demo_cases,
-        "evaluation_summary": eval_summary,
+        "case_files": case_files,
+        "eval_summary_file": "eval_summary.json",
     }
-    out_path.write_text(json.dumps(bundle), encoding="utf-8")
+    out_path.write_text(json.dumps(bundle, separators=(",", ":")), encoding="utf-8")
     size_kb = out_path.stat().st_size / 1024.0
     print(
         f"Exported {len(demo_cases)} real demo cases ({len(chosen_hits)} hits, {len(chosen_misses)} failures) "

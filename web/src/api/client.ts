@@ -136,7 +136,32 @@ export async function loadWorkbenchData(): Promise<{
   if (!resp.ok) {
     throw new Error(`Failed to load demo_bundle.json (${resp.status})`);
   }
-  const bundle = (await resp.json()) as DemoBundle;
+  const raw = (await resp.json()) as Record<string, any>;
+  let cases: DemoCase[] = raw.cases ?? [];
+  if (!cases.length && Array.isArray(raw.case_files)) {
+    cases = await Promise.all(
+      raw.case_files.map(async (f: string) => {
+        const r = await fetch(`./${f}`);
+        if (!r.ok) throw new Error(`Failed to load ${f} (${r.status})`);
+        return (await r.json()) as DemoCase;
+      }),
+    );
+  }
+  let evaluation_summary: Record<string, any> = raw.evaluation_summary ?? {};
+  if (!Object.keys(evaluation_summary).length && typeof raw.eval_summary_file === "string") {
+    const r = await fetch(`./${raw.eval_summary_file}`);
+    if (!r.ok) throw new Error(`Failed to load ${raw.eval_summary_file} (${r.status})`);
+    evaluation_summary = (await r.json()) as Record<string, any>;
+  }
+  const bundle: DemoBundle = {
+    mode: raw.mode,
+    banner: raw.banner,
+    source_commit: raw.source_commit,
+    generated_at_utc: raw.generated_at_utc,
+    selection_seed: raw.selection_seed,
+    cases,
+    evaluation_summary,
+  };
   return { bundle, liveApiAvailable };
 }
 
