@@ -1,0 +1,20 @@
+{
+  "generated_at_utc": "2026-12-23T07:31:34.292826+00:00",
+  "git_commit": "20f1363",
+  "total_loaded_cases": 609,
+  "case_counts": {
+    "RE1": 319,
+    "RE2": 219,
+    "RE3": 71
+  },
+  "skipped_counts": {
+    "RE1": 56,
+    "RE2": 51,
+    "RE3": 19
+  },
+  "files": {
+    "eval_summary.json": "6cccda6c047d16b1fbc5e3048fe8474f4046548a375bbd40e2b5e456d0c5d683",
+    "eval_table.csv": "4b2a48989550644bdc82759567cab6523f9db0fb13c51ff1b6e4a11f5840e832",
+    "perf_benchmark.json": "2c445be49160d24da1beb5d731d16bed4aba80d908dd7723aa0cb61ea7cc6c67"
+  }
+}

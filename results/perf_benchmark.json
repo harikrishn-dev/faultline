@@ -1,0 +1,12 @@
+{
+  "machine": {
+    "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+    "python": "3.11.2",
+    "processor": "x86_64"
+  },
+  "synthetic_e2e_runs": 15,
+  "per_case_e2e_ms_median": 229.78,
+  "per_case_e2e_ms_p95": 248.98,
+  "peak_rss_mb": 175.41,
+  "ui_dist_assets_kb": 1546.47
+}
